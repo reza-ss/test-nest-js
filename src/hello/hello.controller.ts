@@ -1,4 +1,4 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Request } from '@nestjs/common';
 import { UseGuards } from '@nestjs/common';
 import { AuthGuard } from '../auth/auth.guard';
 
@@ -6,7 +6,7 @@ import { AuthGuard } from '../auth/auth.guard';
 export class HelloController {
   @Get()
   @UseGuards(AuthGuard)
-  getHello(): string {
-    return 'سلام! این یک API ساده با NestJS است';
+  getHello(request): object {
+    return { message: 'سلام! این یک API ساده با NestJS است' };
   }
 }
